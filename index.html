@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESONANCE｜聲紋與情緒共振實驗室</title>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<header class="brand"><h1>RESONANCE</h1><p>聲紋與情緒共振實驗室</p></header>
+<div class="tools">
+  <button id="btnScan">掃描 QR</button>
+  <button id="btnShare">分享 QR</button>
+</div>
+
+<section class="phrase"><span id="tag" class="tag">待機</span><p id="phraseText">按下鍵盤，或輸入此刻的心情。</p></section>
+
+<aside class="panel meters">
+  <div class="m"><label>濾波 CUTOFF</label><i><u id="bCut"></u></i><span id="vCut"></span></div>
+  <div class="m"><label>扭曲 GLITCH</label><i><u id="bDist"></u></i><span id="vDist"></span></div>
+  <div class="m"><label>音色 PRESET</label><span id="vPre"></span></div>
+  <div class="m"><label>律動 BPM</label><span id="vBpm"></span></div>
+  <canvas id="mini" width="200" height="44"></canvas>
+</aside>
+
+<aside class="panel ai">
+  <label for="mood">AI 情緒共振</label>
+  <div class="row"><input id="mood" maxlength="60" placeholder="例：雨夜開車放空" autocomplete="off"><button id="btnGo">共振轉譯</button></div>
+  <ul id="hints"></ul>
+  <small id="src">來源：尚未轉譯</small>
+  <small class="typingnote">輸入中：鍵盤樂器已暫停，按 Enter 送出後恢復</small>
+</aside>
+
+<nav class="keys" id="keys"></nav>
+
+<div id="intro"><div><h2>點擊畫面或按任意鍵開始</h2>
+<p>A–L 演奏音階｜1–4 打擊｜↑↓ 濾波｜←→ 扭曲｜Tab 換音色｜Space 節拍</p></div></div>
+
+<div id="modal" hidden><div class="box">
+  <header><b id="mTitle"></b><button id="mClose">關閉</button></header>
+  <div id="mBody"></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsQR/1.4.0/jsQR.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/visual.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/qr.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
